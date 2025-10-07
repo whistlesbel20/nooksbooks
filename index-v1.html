@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom Nook's Typing Invoices</title>
+    <style>
+        /* Import a friendly font */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+        :root {
+            --background-paper: rgba(255, 253, 245, 0.92);
+            --text-color: #5c4f45;
+            --primary-accent: #76c893;
+            --secondary-accent: #5e9f88;
+            --correct-color: #4a7c59;
+            --incorrect-color: #d9534f;
+            --border-color: #c4a788;
+            --debt-color: #e57373;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+            background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAoHCBYVFRgWFRYYGBgaHBwcHBwYHBwcHBwcHBwcHBwcHhweIS4lHB4rHxwcJjgmKy8xNTU1GiQ7QDs0Py40NTEBDAwMEA8QHxISHzQrJCs0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NP/AAABEIAKgBLAMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAAAQIDBAUGB//EAD4QAAIBAgQDBgQDBwQCAwAAAAECEQADBBIhMQVBUWEGInGBkRMyobFCUnLB0eHwFUNicoKS0uIjorIzU8P/xAAaAQEAAwEBAQAAAAAAAAAAAAAAAQIDBAUG/8QALBEAAgIBAwIFAwUBAQAAAAAAAAECEQMSITFBUQQTYSIycaEUgZGhscHwI//aAAwDAQACEQMRAD8A+4ooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAoooo-KE/w... ');
+            background-size: cover;
+            background-position: center;
+            overflow-y: auto;
+        }
+
+        .game-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .game-container {
+            background-color: var(--background-paper);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+            border: 4px solid var(--border-color);
+            transition: opacity 0.3s ease-in-out;
+            margin: 1rem 0;
+        }
+        
+        .hidden { display: none !important; }
+
+        h1, h2 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: var(--primary-accent);
+        }
+
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.8rem; }
+        
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-bottom: 1rem;
+            background-color: #fff;
+            padding: 0.75rem;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+        }
+
+        .stat {
+            flex: 1;
+            min-width: 80px;
+            padding: 0.25rem;
+        }
+        
+        .stat h3 {
+            margin: 0 0 0.25rem 0;
+            font-size: 0.8rem;
+            color: var(--secondary-accent);
+            text-transform: uppercase;
+        }
+
+        .stat p {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        #debt-display { color: var(--debt-color); }
+
+        #text-display-container {
+            background-color: #fff;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            line-height: 2.2rem;
+            height: 11rem; 
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            text-align: left;
+            cursor: text;
+        }
+
+        .letter { transition: color 0.1s; }
+        .correct { color: var(--correct-color); }
+        .incorrect { color: var(--incorrect-color); background-color: #fddede; }
+        .cursor { background-color: #a0eec0; border-radius: 2px; }
+
+        #typing-input {
+            opacity: 0;
+            position: absolute;
+            z-index: -1;
+        }
+        
+        button {
+            background-color: var(--primary-accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 1rem;
+        }
+
+        button:hover { background-color: var(--secondary-accent); }
+        
+        .difficulty-buttons button {
+            margin: 0.5rem;
+        }
+
+        #results-screen, #win-screen, #difficulty-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body { padding: 0.5rem; align-items: flex-start; padding-top: 1rem; }
+            .game-container { padding: 1rem; border-width: 3px; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            p { font-size: 0.9rem; margin-bottom: 0.75rem; }
+            .stat h3 { font-size: 0.7rem; }
+            .stat p { font-size: 1.5rem; }
+            #text-display-container { font-size: 1.1rem; line-height: 1.8rem; height: 12rem; }
+            button { font-size: 1rem; padding: 0.75rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="game-container" id="difficulty-screen">
+            <h1>Welcome, Employee!</h1>
+            <p>Your getaway package has left you with a debt of <strong id="initial-debt-display">$50</strong>. Choose a task difficulty to begin earning Bells and pay it off. The easier the task, the higher the commission, hm.</p>
+            <div class="difficulty-buttons">
+                <button id="easy-btn">Easy ($10)</button>
+                <button id="normal-btn">Normal ($5)</button>
+                <button id="hard-btn">Hard ($5)</button>
+            </div>
+        </div>
+
+        <div class="game-container hidden" id="game-ui">
+            <div class="stats">
+                <div class="stat">
+                    <h3>Debt</h3>
+                    <p id="debt-display">$50</p>
+                </div>
+                <div class="stat">
+                    <h3>Time</h3>
+                    <p id="time-display">60</p>
+                </div>
+                <div class="stat">
+                    <h3>WPM</h3>
+                    <p id="wpm-display">0</p>
+                </div>
+                <div class="stat">
+                    <h3>Accuracy</h3>
+                    <p id="accuracy-display">100%</p>
+                </div>
+            </div>
+            <div id="text-display-container"></div>
+            <input type="text" id="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+
+        <div class="game-container hidden" id="results-screen">
+            <h2 id="results-title">Time's Up!</h2>
+            <p id="results-message">Here's how you did.</p>
+            <p>You typed at <strong id="final-wpm">0</strong> WPM with <strong id="final-accuracy">100%</strong> accuracy.</p>
+            <button id="play-again-button">Next Invoice</button>
+        </div>
+
+        <div class="game-container hidden" id="win-screen">
+            <h2>Congratulations!</h2>
+            <p>You've paid off your entire debt to Nook Inc.! Your hard work and excellent typing skills are truly commendable. You are a model resident, yes, yes!</p>
+            <p>Feel free to continue helping out, or just enjoy your debt-free island life!</p>
+            <button id="reset-game-button">Start a New Ledger</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const allScenarios =["Dear new resident, Welcome to the island! Here is your initial invoice for the getaway package, tent, and NookPhone. Please remit payment in Bells or Nook Miles at your earliest convenience. We appreciate your business, yes, yes.","Invoice for goods purchased at Nook's Cranny. Items include one shovel, a flimsy fishing rod, three bags of tulip seeds, and custom wallpaper. The total comes to five thousand Bells. Thank you for shopping with us!","A friendly reminder that your next home loan payment is due. This expansion added a lovely second floor to your home. Timmy and Tommy have also restocked the shop with new furniture. We look forward to your payment.","The log bridge construction is complete! Your contribution has greatly improved island infrastructure. Please find the attached bill for your share of the project. Tom Nook thanks you for your civic partnership, hm.","To all residents: The Stalk Market is highly volatile. Please remember that Nook's Cranny is not responsible for any losses incurred from spoiled turnips. Purchase from Daisy Mae at your own risk. Happy investing!","This memo is regarding the recent fossil assessment from Blathers. The museum has received a new T-Rex torso. Donations are always welcome to expand our impressive collection. Hoot hoot!","Your application for a basement renovation has been approved. Construction will begin next Tuesday. The updated loan total reflects this significant upgrade. We trust you will enjoy the extra space for your hobbies, yes, yes.","Thank you for purchasing the outdoor brick oven. We hope it adds a rustic charm to your island getaway. Please remember to keep it a safe distance from any wooden structures to prevent any unforeseen accidents."];
+            const baseScenarios = [{type:'loan',text:'Your home loan for the new {room} has been processed. The balance is now {bells} Bells. Enjoy the extra space, hm.'},{type:'purchase',text:'Invoice: Thank you for purchasing the {item} and a {item2}. The total of {bells} Bells has been noted.'},{type:'project',text:'The {project} project is now fully funded! Construction will begin shortly. Thank you for your support.'},{type:'event',text:'Isabelle would like to remind everyone about the upcoming {event} this {day}. Let us all participate!'},{type:'visitor',text:'Please give a warm welcome to {visitor}, who is visiting the plaza today with their unique wares.'},{type:'tip',text:'A helpful tip: planting {fruit} that is not native to our island can be a very profitable venture, yes, yes.'},{type:'mail',text:'A postcard has arrived via Dodo Airlines. The message simply says: "{message}" Please pick it up at the airport.'}];
+            const fillers = {room:['western room','upstairs attic','eastern wing','basement cellar','large kitchen'],bells:['198,000','348,000','548,000','758,000','1,248,000','2,498,000'],item:['cute sofa','diner neon sign','grand piano','imperial bed','rocket lamp','zen cushion','lucky cat'],item2:['flimsy axe','stack of books','outdoor generator','mum cushion','starry garland','red carpet'],project:['suspension bridge','zen bridge','blue steel staircase','natural ramp','stone incline'],event:['fireworks show','turkey day feast','toy day celebration','festivale parade','nature day event'],day:['Friday','Sunday','weekend','Saturday'],visitor:['C.J.','Flick','Kicks','Leif','Saharah'],fruit:['peaches','pears','oranges','cherries','apples'],message:['Thinking of you!','Wish you were here.','Found this cool shell.','Check your mail soon.']};
+            while(allScenarios.length<200){let t=baseScenarios[Math.floor(Math.random()*baseScenarios.length)];let e=t.text;for(const o in fillers)if(e.includes(`{${o}}`)){let s=`{${o}}`,n=fillers[o][Math.floor(Math.random()*fillers[o].length)];e=e.replace(new RegExp(s,'g'),n)}allScenarios.includes(e)||allScenarios.push(e)}
+
+            const difficultyScreen = document.getElementById('difficulty-screen');
+            const gameUI = document.getElementById('game-ui');
+            const resultsScreen = document.getElementById('results-screen');
+            const winScreen = document.getElementById('win-screen');
+
+            const textDisplayContainer = document.getElementById('text-display-container');
+            const typingInput = document.getElementById('typing-input');
+            const timeDisplay = document.getElementById('time-display');
+            const wpmDisplay = document.getElementById('wpm-display');
+            const accuracyDisplay = document.getElementById('accuracy-display');
+            const debtDisplay = document.getElementById('debt-display');
+            const initialDebtDisplay = document.getElementById('initial-debt-display');
+
+            const easyBtn = document.getElementById('easy-btn');
+            const normalBtn = document.getElementById('normal-btn');
+            const hardBtn = document.getElementById('hard-btn');
+            const playAgainButton = document.getElementById('play-again-button');
+            const resetGameButton = document.getElementById('reset-game-button');
+
+            const finalWpm = document.getElementById('final-wpm');
+            const finalAccuracy = document.getElementById('final-accuracy');
+            const resultsMessage = document.getElementById('results-message');
+
+            const GAME_TIME = 60;
+            const INITIAL_DEBT = 50;
+            const ACCURACY_THRESHOLD = 80;
+
+            let easyScenarios = [], normalScenarios = [], hardScenarios = [];
+            let sessionScenarios = [];
+            let currentDifficultyScenarios = [];
+            let currentPayment = 0;
+
+            let timer;
+            let time = GAME_TIME;
+            let isPlaying = false;
+            let typedCharsTotal = 0;
+            let correctCharsTotal = 0;
+            let currentLetterIndex = 0;
+            let currentDebt = INITIAL_DEBT;
+
+            function categorizeScenarios() {
+                allScenarios.forEach(scenario => {
+                    const len = scenario.length;
+                    if (len <= 180) easyScenarios.push(scenario);
+                    else if (len <= 280) normalScenarios.push(scenario);
+                    else hardScenarios.push(scenario);
+                });
+            }
+
+            function prepareSession(difficultyArray) {
+                currentDifficultyScenarios = difficultyArray;
+                sessionScenarios = [...difficultyArray].sort(() => 0.5 - Math.random());
+            }
+
+            function initializeGame() {
+                const savedDebt = localStorage.getItem('tomNookDebt');
+                currentDebt = savedDebt ? parseInt(savedDebt, 10) : INITIAL_DEBT;
+                initialDebtDisplay.textContent = `$${currentDebt}`;
+
+                if (currentDebt <= 0) {
+                    showWinScreen();
+                } else {
+                    updateDebtDisplay();
+                    difficultyScreen.classList.remove('hidden');
+                    gameUI.classList.add('hidden');
+                    resultsScreen.classList.add('hidden');
+                    winScreen.classList.add('hidden');
+                }
+            }
+
+            function updateDebtDisplay() {
+                debtDisplay.textContent = `$${currentDebt}`;
+                initialDebtDisplay.textContent = `$${currentDebt}`;
+            }
+
+            function loadScenario() {
+                if (sessionScenarios.length === 0) {
+                    prepareSession(currentDifficultyScenarios);
+                }
+                const scenario = sessionScenarios.pop();
+                
+                textDisplayContainer.innerHTML = '';
+                scenario.split('').forEach(character => {
+                    const charSpan = document.createElement('span');
+                    charSpan.innerText = character;
+                    charSpan.className = 'letter';
+                    textDisplayContainer.appendChild(charSpan);
+                });
+                
+                if(textDisplayContainer.firstChild) {
+                   textDisplayContainer.firstChild.classList.add('cursor');
+                }
+            }
+
+            function startGame() {
+                difficultyScreen.classList.add('hidden');
+                winScreen.classList.add('hidden');
+                resultsScreen.classList.add('hidden');
+                gameUI.classList.remove('hidden');
+                
+                isPlaying = true;
+                time = GAME_TIME;
+                typedCharsTotal = 0;
+                correctCharsTotal = 0;
+                currentLetterIndex = 0;
+
+                typingInput.value = '';
+                typingInput.focus();
+                
+                timeDisplay.textContent = time;
+                wpmDisplay.textContent = 0;
+                accuracyDisplay.textContent = '100%';
+                updateDebtDisplay();
+
+                loadScenario();
+                
+                clearInterval(timer);
+                timer = setInterval(updateTimer, 1000);
+            }
+
+            function updateTimer() {
+                if (time > 0) {
+                    time--;
+                    timeDisplay.textContent = time;
+                    updateWPM();
+                } else {
+                    endGame();
+                }
+            }
+            
+            function endGame() {
+                clearInterval(timer);
+                isPlaying = false;
+                typingInput.blur(); 
+                
+                const accuracy = typedCharsTotal === 0 ? 100 : Math.round((correctCharsTotal / typedCharsTotal) * 100);
+                const wpm = calculateWPM(correctCharsTotal, GAME_TIME);
+
+                finalWpm.textContent = wpm;
+                finalAccuracy.textContent = `${accuracy}%`;
+
+                if (accuracy >= ACCURACY_THRESHOLD) {
+                    currentDebt -= currentPayment;
+                    if (currentDebt < 0) currentDebt = 0;
+                    localStorage.setItem('tomNookDebt', currentDebt);
+                    resultsMessage.textContent = `Excellent work! You earned $${currentPayment}. Your remaining debt is now $${currentDebt}.`;
+                } else {
+                    resultsMessage.textContent = `Your accuracy was below ${ACCURACY_THRESHOLD}%. No payment this time, hm. Your debt is still $${currentDebt}.`;
+                }
+                
+                if (currentDebt <= 0) {
+                    showWinScreen(true);
+                    return;
+                }
+
+                gameUI.classList.add('hidden');
+                resultsScreen.classList.remove('hidden');
+            }
+
+            function showWinScreen(fromGameEnd = false) {
+                 gameUI.classList.add('hidden');
+                 resultsScreen.classList.add('hidden');
+                 difficultyScreen.classList.add('hidden');
+                 winScreen.classList.remove('hidden');
+            }
+
+            function resetGame() {
+                currentDebt = INITIAL_DEBT;
+                localStorage.setItem('tomNookDebt', currentDebt);
+                initializeGame();
+            }
+            
+            function handleKeyDown(e) {
+                if (!isPlaying) return;
+                const allLetters = document.querySelectorAll('.letter');
+                if (currentLetterIndex >= allLetters.length) return;
+                if (e.key.length > 1 && e.key !== 'Backspace') return;
+                e.preventDefault();
+
+                const currentLetterSpan = allLetters[currentLetterIndex];
+                
+                if (e.key === 'Backspace') {
+                    if (currentLetterIndex > 0) {
+                        currentLetterSpan.classList.remove('cursor');
+                        currentLetterIndex--;
+                        allLetters[currentLetterIndex].classList.remove('correct', 'incorrect');
+                        allLetters[currentLetterIndex].classList.add('cursor');
+                    }
+                    return;
+                }
+                
+                const typedLetter = e.key;
+                const expectedLetter = currentLetterSpan.innerText;
+                
+                typedCharsTotal++;
+                currentLetterSpan.classList.remove('cursor');
+
+                if (typedLetter === expectedLetter) {
+                    currentLetterSpan.classList.add('correct');
+                    correctCharsTotal++;
+                } else {
+                    currentLetterSpan.classList.add('incorrect');
+                }
+
+                currentLetterIndex++;
+                
+                if (currentLetterIndex < allLetters.length) {
+                    allLetters[currentLetterIndex].classList.add('cursor');
+                } else {
+                    endGame();
+                }
+                
+                updateAccuracy();
+            }
+
+            function calculateWPM(chars, totalSeconds) {
+                const elapsedMinutes = totalSeconds / 60;
+                return elapsedMinutes > 0 ? Math.round((chars / 5) / elapsedMinutes) : 0;
+            }
+
+            function updateWPM() {
+                const elapsedSeconds = GAME_TIME - time;
+                const wpm = calculateWPM(correctCharsTotal, elapsedSeconds);
+                wpmDisplay.textContent = wpm;
+            }
+
+            function updateAccuracy() {
+                const currentAccuracy = typedCharsTotal === 0 ? 100 : Math.round((correctCharsTotal / typedCharsTotal) * 100);
+                accuracyDisplay.textContent = `${currentAccuracy}%`;
+            }
+
+            easyBtn.addEventListener('click', () => {
+                currentPayment = 10;
+                prepareSession(easyScenarios);
+                startGame();
+            });
+            normalBtn.addEventListener('click', () => {
+                currentPayment = 5;
+                prepareSession(normalScenarios);
+                startGame();
+            });
+            hardBtn.addEventListener('click', () => {
+                currentPayment = 5;
+                prepareSession(hardScenarios);
+                startGame();
+            });
+
+            document.addEventListener('keydown', handleKeyDown);
+            playAgainButton.addEventListener('click', startGame);
+            resetGameButton.addEventListener('click', resetGame);
+
+            categorizeScenarios();
+            initializeGame();
+        });
+    </script>
+</body>
+</html>
